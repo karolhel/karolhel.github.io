@@ -12,84 +12,60 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion-leaning work: wizytówka usługodawcy dla klienta, rzeczowa
-   IDEA plan warstw serwera jak rysunek techniczny w biurze projektowym: od żelaza do strony
-   PICTURE duży stos 6 warstw (sprzęt -> system -> panel -> CS2 -> pluginy -> strona), każda z tym co robimy
+/* v4 uproszczona: hero w jednej kolumnie, 4 usługi, projekty, 3 zasady, cennik, kontakt
    COLOUR kamień #e7e4df, czerń, cegła #c8371e, białe panele; noc #171513
-   TYPE Schibsted Grotesk 800 + Schibsted Grotesk
-   LAYOUT laptop: tytuł + opis po lewej, stos po prawej; telefon: tytuł, stos, reszta */
+   TYPE Schibsted Grotesk 800 + Schibsted Grotesk */
 :root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151311,#efebe5);--mut:light-dark(#5a554e,#a9a29a);--pan:light-dark(#fff,#211e1b);--line:light-dark(#c9c4bc,#3a3531);--br:light-dark(#c8371e,#e0573c);--brs:light-dark(#f6d9d2,#3a1d16)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.in{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1040px;margin:0 auto}
 nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:18px;border-bottom:1px solid var(--line)}
 nav b{font-weight:800;font-size:18px}
 nav div{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
 nav div a{text-decoration:none;color:var(--mut)}
 nav div a:hover{color:var(--br)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start}
-h1{font-size:clamp(34px,4.6vw,54px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:8px 0 18px}
-h2{font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 20px}
+.hero{max-width:760px}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 18px}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 22px}
 h3{font-size:19px;margin:0 0 6px;line-height:1.25}
-.lead{font-size:18px;max-width:34em;margin:0 0 22px}
-.who{display:flex;gap:14px;align-items:center;padding:14px 16px;background:var(--pan);border:1px solid var(--line);margin-bottom:22px}
-.av{flex:none;width:52px;height:52px;background:var(--br);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px}
+.lead{font-size:19px;max-width:36em;margin:0 0 24px}
+.who{display:flex;gap:14px;align-items:center;margin-bottom:26px}
+.av{flex:none;width:48px;height:48px;background:var(--br);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
 .who p{margin:0;font-size:15px;color:var(--mut)}
 .who strong{display:block;color:var(--ink);font-size:17px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-block;padding:13px 20px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
 .btn.p{background:var(--br);border-color:var(--br);color:#fff}
 .btn:hover{transform:translateY(-1px)}
-.stack{display:grid;gap:6px}
-.lay{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--pan);border:1px solid var(--line);padding:14px 16px;position:relative}
-.lay .n{font-weight:800;font-size:26px;color:var(--br);line-height:1}
-.lay h3{font-size:17px;margin:0}
-.lay p{margin:2px 0 0;font-size:14px;color:var(--mut)}
-.lay .t{font-size:13px;color:var(--mut);text-align:right;white-space:nowrap}
-.lay.top{background:var(--br);border-color:var(--br);color:#fff}
-.lay.top .n,.lay.top p,.lay.top .t{color:#fff}
-.lay:nth-child(1){margin-inline:0}.lay:nth-child(2){margin-inline:2%}.lay:nth-child(3){margin-inline:4%}.lay:nth-child(4){margin-inline:6%}.lay:nth-child(5){margin-inline:8%}.lay:nth-child(6){margin-inline:10%}
-.cap{font-size:14px;color:var(--mut);margin:12px 0 0;text-align:center}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{background:var(--pan);border:1px solid var(--line);padding:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--pan);border:1px solid var(--line);padding:22px}
 .card p{margin:0;color:var(--mut);font-size:15px}
-.card ul{margin:10px 0 0;padding-left:18px;font-size:15px}
 .dark{background:var(--ink);color:var(--bg)}
 .dark .card{background:color-mix(in srgb,var(--bg) 8%,var(--ink));border-color:color-mix(in srgb,var(--bg) 20%,var(--ink))}
 .dark .card p,.dark .mut{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
-.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.proj .card{display:flex;flex-direction:column;gap:10px}
-.proj .card.wide{grid-column:1/-1}
-.tag{display:inline-block;font-size:13px;padding:3px 8px;background:var(--brs);color:var(--br);font-weight:700;margin:0 6px 6px 0}
-.dark .tag{background:var(--br);color:#fff}
-.url{font-weight:700;color:var(--br)}
-.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;background:var(--pan);border:1px solid var(--line);padding:14px 16px}
-.steps b.k{width:36px;height:36px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-weight:800}
-.steps p{margin:2px 0 0;font-size:15px;color:var(--mut)}
-.ai{background:var(--brs);border-left:4px solid var(--br);padding:18px 20px}
-.ai p{margin:0 0 10px}.ai p:last-child{margin:0}
+.proj .card{display:flex;flex-direction:column;gap:8px}
+.url{font-weight:700;color:var(--br);margin-top:auto}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:760px}
+.rules li{padding-left:20px;position:relative;font-size:17px}
+.rules li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;background:var(--br)}
 .scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;background:var(--pan);border:1px solid var(--line)}
-th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--mut);font-weight:500}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid color-mix(in srgb,var(--bg) 20%,var(--ink));vertical-align:top}
+th{font-size:14px;font-weight:500}
 td.c{white-space:nowrap;font-weight:700;text-align:right}
-.note{font-size:14px;color:var(--mut);margin:10px 0 0}
+.note{font-size:14px;margin:12px 0 0}
 .cta{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
 .cta h2{margin-bottom:10px}
 .contact{display:grid;gap:10px}
-.contact a{display:block;padding:14px 16px;background:var(--pan);border:1px solid var(--line);text-decoration:none;font-weight:700}
-.contact .ci{display:block;padding:14px 16px;background:var(--pan);border:1px solid var(--line);font-weight:700}
+.contact a,.contact .ci{display:block;padding:14px 16px;background:var(--pan);border:1px solid var(--line);text-decoration:none;font-weight:700}
 .contact a span,.contact .ci span{display:block;font-weight:400;font-size:14px;color:var(--mut)}
 footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:900px){.hero,.how,.cta{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.grid3,.proj{grid-template-columns:minmax(0,1fr)}.lay{grid-template-columns:34px minmax(0,1fr)}.lay .t{display:none}.lay{margin-inline:0!important}nav div{gap:12px;font-size:14px}table{font-size:14px}th,td{padding:9px 8px}}
-@media(prefers-reduced-motion:no-preference){.lay{animation:up .5s both}.lay:nth-child(6){animation-delay:.05s}.lay:nth-child(5){animation-delay:.1s}.lay:nth-child(4){animation-delay:.15s}.lay:nth-child(3){animation-delay:.2s}.lay:nth-child(2){animation-delay:.25s}.lay:nth-child(1){animation-delay:.3s}@keyframes up{from{opacity:0;transform:translateY(10px)}}}
+@media(max-width:800px){.cta{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}nav div{gap:12px;font-size:14px}table{font-size:14px}th,td{padding:9px 8px}}
 .lang{display:inline-flex;border:2px solid var(--ink)}
 .lang button{font:700 14px/1 "Schibsted Grotesk",system-ui,sans-serif;padding:7px 10px;background:transparent;color:var(--ink);border:0;cursor:pointer;min-height:32px}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -99,80 +75,53 @@ nav div{align-items:center}
 <body>
 
 <div class="band" style="padding-block:0"><div class="in">
-<nav><b data-k="k1">Karol Zelewski · serwery CS2</b><div><a href="#uslugi" data-k="k2">Usługi</a><a href="#projekty" data-k="k3">Projekty</a><a href="#jak" data-k="k4">Jak pracuję</a><a href="#cennik" data-k="k5">Cennik</a><a href="#kontakt" data-k="k6">Kontakt</a><span class="lang"><button type="button" id="lpl" aria-pressed="true">PL</button><button type="button" id="len" aria-pressed="false">EN</button></span></div></nav>
+<nav><b data-k="k1">Karol Zelewski · serwery CS2</b><div><a href="#uslugi" data-k="k2">Usługi</a><a href="#projekty" data-k="k3">Projekty</a><a href="#cennik" data-k="k5">Cennik</a><a href="#kontakt" data-k="k6">Kontakt</a><span class="lang"><button type="button" id="lpl" aria-pressed="true">PL</button><button type="button" id="len" aria-pressed="false">EN</button></span></div></nav>
 </div></div>
 
-<header class="band"><div class="in hero">
-<div>
-<h1 data-k="k7">Serwer CS2 od systemu po stronę z rankingiem</h1>
-<p class="lead" data-k="k8">Stawiam i utrzymuję serwery Counter-Strike 2 – od maszyny i Linuxa, przez panel i pluginy, po stronę WWW ze statystykami. Robię też pojedyncze rzeczy: naprawę pluginów po aktualizacji, panel admina, statystyki.</p>
+<header class="band"><div class="in"><div class="hero">
+<h1 data-k="h1">Serwery CS2 – postawię, naprawię, dopilnuję</h1>
+<p class="lead" data-k="h2">Konfiguracja serwera, pluginy, naprawy po aktualizacjach, strona z rankingiem i panel admina. Całość albo jedna rzecz – jak potrzebujesz.</p>
 <div class="who"><div class="av">KZ</div><p data-k="k9"><strong>Karol „Dz!ad3k” Zelewski</strong>Twórca platformy turniejowej cs2tourney.pl i sieci serwerów trollownia.pl. Gram, prowadzę serwery i odpowiadam za każdy z nich osobiście.</p></div>
 <div class="btns"><a class="btn p" href="#kontakt" data-k="k10">Napisz, czego potrzebujesz</a><a class="btn" href="#projekty" data-k="k11">Zobacz projekty</a></div>
-</div>
-<div>
-<div class="stack" aria-label="Warstwy serwera, które obsługuję">
-<div class="lay top"><span class="n">6</span><div><h3 data-k="k12">Strona WWW i społeczność</h3><p data-k="k13">rankingi, statystyki meczów, panel admina, bot Discord</p></div><span class="t" data-k="k14">PHP · MySQL</span></div>
-<div class="lay"><span class="n">5</span><div><h3 data-k="k15">Pluginy</h3><p data-k="k16">CounterStrikeSharp, Metamod, MatchZy, rangi, skiny</p></div><span class="t" data-k="k17">C# · C++</span></div>
-<div class="lay"><span class="n">4</span><div><h3 data-k="k18">Serwer CS2</h3><p data-k="k19">konfiguracja 5v5, DM, aim, mapy z warsztatu, GOTV</p></div><span class="t" data-k="k20">cfg · RCON</span></div>
-<div class="lay"><span class="n">3</span><div><h3 data-k="k21">Panel serwerów</h3><p data-k="k22">Pterodactyl / Pelican, dostęp dla adminów, API</p></div><span class="t" data-k="k23">Docker</span></div>
-<div class="lay"><span class="n">2</span><div><h3 data-k="k24">System</h3><p data-k="k25">Linux, wirtualizacja, firewall, kopie zapasowe</p></div><span class="t" data-k="k26">Debian · Proxmox</span></div>
-<div class="lay"><span class="n">1</span><div><h3 data-k="k27">Maszyna</h3><p data-k="k28">VPS, serwer dedykowany albo Twój hosting</p></div><span class="t" data-k="k29">dowolny</span></div>
-</div>
-<p class="cap" data-k="k30">Możesz zamówić całość albo tylko jedną warstwę.</p>
-</div>
-</div></header>
+</div></div></header>
 
 <section class="band dark" id="uslugi"><div class="in">
 <h2 data-k="k31">Co mogę dla Ciebie zrobić</h2>
-<div class="grid3">
-<div class="card"><h3 data-k="k32">Serwer od zera</h3><p data-k="k33">Maszyna, system, panel Pterodactyl, serwer CS2 z pluginami i konfiguracją pod Twój tryb gry. Dostajesz gotowe do grania.</p></div>
-<div class="card"><h3 data-k="k34">Naprawa po aktualizacji CS2</h3><p data-k="k35">Valve wypuszcza patch i pluginy przestają działać. Aktualizuję gamedata, sygnatury i offsety, sprawdzam na serwerze testowym.</p></div>
-<div class="card"><h3 data-k="k36">Bot Discord i integracje</h3><p data-k="k37">Status serwerów na żywo na Discordzie, strona „dołącz do gry”, powiadomienia o meczach i awariach.</p></div>
-<div class="card"><h3 data-k="k38">Strona i statystyki</h3><p data-k="k39">Strona serwera z rankingiem, historią meczów, profilami graczy i Hall of Fame, połączona z bazą MatchZy.</p></div>
-<div class="card"><h3 data-k="k40">Panel admina WWW</h3><p data-k="k41">Zmiana mapy, konsola RCON, cofanie rund, bany, lista adminów dla wielu serwerów naraz – w przeglądarce, także z telefonu.</p></div>
-<div class="card"><h3 data-k="k42">Opieka i monitoring</h3><p data-k="k43">Powiadomienia, gdy serwer nie odpowiada, codzienne kopie zapasowe, obserwacja lagów i strat pakietów graczy.</p></div>
+<div class="grid2">
+<div class="card"><h3 data-k="k32">Serwer od zera</h3><p data-k="u1">VPS albo Twój hosting, Linux, panel Pterodactyl i serwer CS2 skonfigurowany pod Twój tryb gry. Dostajesz gotowe do grania.</p></div>
+<div class="card"><h3 data-k="u2">Pluginy i naprawy</h3><p data-k="u3">Instalacja i konfiguracja pluginów CounterStrikeSharp, nowe proste pluginy. Gdy patch Valve coś zepsuje – naprawiam.</p></div>
+<div class="card"><h3 data-k="u4">Strona, panel, Discord</h3><p data-k="u5">Strona z rankingiem i statystykami meczów, panel admina w przeglądarce, status serwerów na Discordzie.</p></div>
+<div class="card"><h3 data-k="k42">Opieka i monitoring</h3><p data-k="u6">Powiadomienia, gdy serwer padnie, codzienne kopie zapasowe, pilnowanie po aktualizacjach CS2.</p></div>
 </div>
 </div></section>
 
-<section class="band" id="projekty"><div class="in">
+<section class="band proj" id="projekty"><div class="in">
 <h2 data-k="k44">Projekty, które działają na żywo</h2>
-<div class="proj">
-<div class="card"><div><span class="tag" data-k="k45">platforma</span><span class="tag" data-k="k46">turnieje</span></div><h3 data-k="k47">cs2tourney.pl</h3><p data-k="k48">Platforma do organizowania turniejów CS2: panel organizatora i klienta, automatyczne serwery meczowe (1, 2 lub 4 naraz), tokeny GSLT, skiny, kopie zapasowe, SEO.</p><a class="url" href="https://cs2tourney.pl" data-k="k49">cs2tourney.pl →</a></div>
-<div class="card"><div><span class="tag" data-k="k50">sieć serwerów</span><span class="tag" data-k="k51">społeczność</span></div><h3 data-k="k52">trollownia.pl</h3><p data-k="k53">Trzy serwery: CS2 5v5 z rankingiem i statystykami, CS2 Deathmatch z War3 oraz CS:GO. Wspólny panel adminów, bot Discord ze statusem serwerów, monitoring.</p><a class="url" href="https://trollownia.pl" data-k="k54">trollownia.pl →</a></div>
+<div class="grid2">
+<div class="card"><h3 data-k="k47">cs2tourney.pl</h3><p data-k="p1">Platforma do turniejów CS2: panel organizatora, automatyczne serwery meczowe, statystyki.</p><a class="url" href="https://cs2tourney.pl" data-k="k49">cs2tourney.pl →</a></div>
+<div class="card"><h3 data-k="k52">trollownia.pl</h3><p data-k="p2">Trzy serwery (CS2 5v5, Deathmatch, CS:GO) z rankingiem, wspólnym panelem adminów i botem Discord.</p><a class="url" href="https://trollownia.pl" data-k="k54">trollownia.pl →</a></div>
 </div>
 </div></section>
 
-<section class="band" id="jak" style="padding-top:0"><div class="in how">
-<div>
+<section class="band" id="jak" style="padding-top:0"><div class="in">
 <h2 data-k="k60">Jak pracuję</h2>
-<ol class="steps">
-<li><b class="k">1</b><div><h3 data-k="k61">Rozmowa</h3><p data-k="k62">Mówisz, co ma działać. Pracuję na Twoim hostingu albo stawiam własny – jak Ci wygodniej.</p></div></li>
-<li><b class="k">2</b><div><h3 data-k="k63">Ograniczony dostęp</h3><p data-k="k64">Proszę o osobny klucz API albo konto z wąskimi uprawnieniami, nigdy o konto właściciela. Możesz je odciąć w każdej chwili.</p></div></li>
-<li><b class="k">3</b><div><h3 data-k="k65">Test przed wdrożeniem</h3><p data-k="k66">Każda zmiana najpierw na serwerze testowym albo kopii. Na Twój serwer trafia tylko sprawdzona wersja i kopia poprzedniej.</p></div></li>
-<li><b class="k">4</b><div><h3 data-k="k67">Wdrożenie i opis</h3><p data-k="k68">Wgrywam w dogodnej chwili (nie w trakcie meczu) i opisuję, co zmieniłem i jak to cofnąć.</p></div></li>
-</ol>
-</div>
-<div>
-<h2 data-k="k69">Człowiek i AI w jednym zespole</h2>
-<div class="ai">
-<p data-k="k70">Pracuję z asystentem AI (Claude). To on pisze dużą część kodu, przeszukuje logi i pilnuje szczegółów, a ja prowadzę projekt, testuję w grze i decyduję, co trafia na serwer.</p>
-<p data-k="k71">Dzięki temu jedna osoba może zrobić to, na co zwykle potrzeba kilku: od konfiguracji Linuxa po port pluginu w C++.</p>
-<p data-k="k72">Ty rozmawiasz ze mną i ja odpowiadam za efekt.</p>
-</div>
-</div>
+<ul class="rules">
+<li data-k="j1">Dostaję osobny, ograniczony dostęp – nigdy konto właściciela. Możesz go odciąć w każdej chwili.</li>
+<li data-k="j2">Każdą zmianę najpierw testuję na kopii, wdrażam poza meczem i zostawiam kopię poprzedniej wersji.</li>
+<li data-k="j3">Pracuję z asystentem AI (Claude), który pisze dużo kodu i przegląda logi. Ja testuję w grze i odpowiadam za efekt.</li>
+</ul>
 </div></section>
 
 <section class="band dark" id="cennik"><div class="in">
 <h2 data-k="k73">Ceny orientacyjne</h2>
-<div class="scroll"><table style="background:transparent;border-color:color-mix(in srgb,var(--bg) 20%,var(--ink))">
+<div class="scroll"><table>
 <thead><tr><th data-k="k74">Usługa</th><th style="text-align:right" data-k="k75">Cena</th></tr></thead>
 <tbody>
-<tr><td data-k="k76">Instalacja i konfiguracja pluginów, diagnoza „czemu nie działa”</td><td class="c" data-k="k77">80–160 zł</td></tr>
-<tr><td data-k="k78">Naprawa pluginu po aktualizacji CS2 (gamedata, offsety)</td><td class="c" data-k="k79">160–320 zł</td></tr>
-<tr><td data-k="k80">Nowy prosty plugin CounterStrikeSharp (komenda, menu, tryb)</td><td class="c" data-k="k81">od 250 zł</td></tr>
-<tr><td data-k="k82">Serwer pod klucz: MatchZy, admini, skiny, rangi</td><td class="c" data-k="k83">400–800 zł</td></tr>
-<tr><td data-k="k84">Strona serwera ze statystykami i panelem admina</td><td class="c" data-k="k85">wycena</td></tr>
-<tr><td data-k="k86">Opieka: pilnowanie po aktualizacjach i monitoring</td><td class="c" data-k="k87">60–120 zł / mies.</td></tr>
+<tr><td data-k="c1">Instalacja pluginów, diagnoza „czemu nie działa”</td><td class="c" data-k="k77">80–160 zł</td></tr>
+<tr><td data-k="c2">Naprawa pluginu po aktualizacji CS2</td><td class="c" data-k="k79">160–320 zł</td></tr>
+<tr><td data-k="c3">Nowy prosty plugin</td><td class="c" data-k="k81">od 250 zł</td></tr>
+<tr><td data-k="c4">Serwer pod klucz</td><td class="c" data-k="k83">400–800 zł</td></tr>
+<tr><td data-k="c5">Opieka i monitoring</td><td class="c" data-k="k87">60–120 zł / mies.</td></tr>
 </tbody></table></div>
 <p class="note mut" data-k="k88">Ostateczna cena zależy od zakresu – po krótkiej rozmowie podaję stałą kwotę przed rozpoczęciem pracy.</p>
 </div></section>
@@ -193,7 +142,7 @@ nav div{align-items:center}
 
 <script>
 {
-const EN={"k1": "Karol Zelewski · CS2 servers", "k2": "Services", "k3": "Projects", "k4": "How I work", "k5": "Pricing", "k6": "Contact", "k7": "Your CS2 server, from the OS to a website with rankings", "k8": "I set up and maintain Counter-Strike 2 servers – from the machine and Linux, through the panel and plugins, to a website with stats. I also take single jobs: fixing plugins after an update, an admin panel, stats.", "k9": "<strong>Karol „Dz!ad3k” Zelewski</strong>Creator of the cs2tourney.pl tournament platform and the trollownia.pl server network. I play, I run servers and I'm personally responsible for each one.", "k10": "Tell me what you need", "k11": "See projects", "k12": "Website & community", "k13": "rankings, match stats, admin panel, Discord bot", "k14": "PHP · MySQL", "k15": "Plugins", "k16": "CounterStrikeSharp, Metamod, MatchZy, ranks, skins", "k17": "C# · C++", "k18": "CS2 server", "k19": "5v5, DM, aim configs, workshop maps, GOTV", "k20": "cfg · RCON", "k21": "Server panel", "k22": "Pterodactyl / Pelican, admin access, API", "k23": "Docker", "k24": "Operating system", "k25": "Linux, virtualization, firewall, backups", "k26": "Debian · Proxmox", "k27": "Machine", "k28": "VPS, dedicated server or your own hosting", "k29": "any", "k30": "Order the whole stack or just one layer.", "k31": "What I can do for you", "k32": "Server from scratch", "k33": "Machine, OS, Pterodactyl panel, CS2 server with plugins and configs for your game mode. You get it ready to play.", "k34": "Fixes after CS2 updates", "k35": "Valve ships a patch and plugins break. I update gamedata, signatures and offsets and verify everything on a test server.", "k36": "Discord bot & integrations", "k37": "Live server status on Discord, a “join the game” page, match and outage notifications.", "k38": "Website & stats", "k39": "A server website with rankings, match history, player profiles and a Hall of Fame, connected to the MatchZy database.", "k40": "Web admin panel", "k41": "Map changes, RCON console, round restore, bans, one admin list for many servers – in the browser, on your phone too.", "k42": "Care & monitoring", "k43": "Alerts when a server stops responding, daily backups, tracking lag and player packet loss.", "k44": "Projects running live", "k45": "platform", "k46": "tournaments", "k47": "cs2tourney.pl", "k48": "A platform for running CS2 tournaments: organizer and client panels, automatic match servers (1, 2 or 4 at once), GSLT tokens, skins, backups, SEO.", "k49": "cs2tourney.pl →", "k50": "server network", "k51": "community", "k52": "trollownia.pl", "k53": "Three servers: CS2 5v5 with rankings and stats, CS2 Deathmatch with War3, and CS:GO. Shared admin panel, Discord bot with live server status, monitoring.", "k54": "trollownia.pl →", "k60": "How I work", "k61": "Talk", "k62": "You tell me what should work. I can work on your hosting or set up my own – whatever suits you.", "k63": "Limited access", "k64": "I ask for a separate API key or an account with narrow permissions, never the owner account. You can revoke it any time.", "k65": "Test before deploy", "k66": "Every change goes to a test server or a copy first. Only a verified build reaches your server, with a backup of the previous one.", "k67": "Deploy & report", "k68": "I deploy at a convenient time (never mid-match) and describe what changed and how to roll it back.", "k69": "A human and an AI on one team", "k70": "I work with an AI assistant (Claude). It writes much of the code, digs through logs and keeps track of details, while I run the project, test in-game and decide what goes on the server.", "k71": "That lets one person do what usually takes several: from Linux setup to porting a C++ plugin.", "k72": "You talk to me, and I'm accountable for the result.", "k73": "Indicative prices", "k74": "Service", "k75": "Price", "k76": "Plugin install and configuration, “why doesn't it work” diagnosis", "k77": "€20–40", "k78": "Plugin fix after a CS2 update (gamedata, offsets)", "k79": "€40–80", "k80": "New simple CounterStrikeSharp plugin (command, menu, mode)", "k81": "from €60", "k82": "Turnkey server: MatchZy, admins, skins, ranks", "k83": "€100–200", "k84": "Server website with stats and admin panel", "k85": "quote", "k86": "Care plan: updates watch and monitoring", "k87": "€15–30 / month", "k88": "Final price depends on scope – after a short chat I give you a fixed amount before I start.", "k89": "Need a server set up or fixed?", "k90": "Describe in a few sentences what you have and what should work. I'll tell you what's possible, how long it takes and what it costs.", "k91": "E-mail<span>kzelewski@gmail.com</span>", "k92": "Discord<span>Dz!ad3k</span>", "k93": "GitHub<span>github.com/karolhel – code and projects</span>", "f1": "© 2026 Karol Zelewski · CS2 servers, plugins, websites"};
+const EN={"k1": "Karol Zelewski · CS2 servers", "k2": "Services", "k3": "Projects", "k4": "How I work", "k5": "Pricing", "k6": "Contact", "k7": "Your CS2 server, from the OS to a website with rankings", "k8": "I set up and maintain Counter-Strike 2 servers – from the machine and Linux, through the panel and plugins, to a website with stats. I also take single jobs: fixing plugins after an update, an admin panel, stats.", "k9": "<strong>Karol „Dz!ad3k” Zelewski</strong>Creator of the cs2tourney.pl tournament platform and the trollownia.pl server network. I play, I run servers and I'm personally responsible for each one.", "k10": "Tell me what you need", "k11": "See projects", "k12": "Website & community", "k13": "rankings, match stats, admin panel, Discord bot", "k14": "PHP · MySQL", "k15": "Plugins", "k16": "CounterStrikeSharp, Metamod, MatchZy, ranks, skins", "k17": "C# · C++", "k18": "CS2 server", "k19": "5v5, DM, aim configs, workshop maps, GOTV", "k20": "cfg · RCON", "k21": "Server panel", "k22": "Pterodactyl / Pelican, admin access, API", "k23": "Docker", "k24": "Operating system", "k25": "Linux, virtualization, firewall, backups", "k26": "Debian · Proxmox", "k27": "Machine", "k28": "VPS, dedicated server or your own hosting", "k29": "any", "k30": "Order the whole stack or just one layer.", "k31": "What I can do for you", "k32": "Server from scratch", "k33": "Machine, OS, Pterodactyl panel, CS2 server with plugins and configs for your game mode. You get it ready to play.", "k34": "Fixes after CS2 updates", "k35": "Valve ships a patch and plugins break. I update gamedata, signatures and offsets and verify everything on a test server.", "k36": "Discord bot & integrations", "k37": "Live server status on Discord, a “join the game” page, match and outage notifications.", "k38": "Website & stats", "k39": "A server website with rankings, match history, player profiles and a Hall of Fame, connected to the MatchZy database.", "k40": "Web admin panel", "k41": "Map changes, RCON console, round restore, bans, one admin list for many servers – in the browser, on your phone too.", "k42": "Care & monitoring", "k43": "Alerts when a server stops responding, daily backups, tracking lag and player packet loss.", "k44": "Projects running live", "k45": "platform", "k46": "tournaments", "k47": "cs2tourney.pl", "k48": "A platform for running CS2 tournaments: organizer and client panels, automatic match servers (1, 2 or 4 at once), GSLT tokens, skins, backups, SEO.", "k49": "cs2tourney.pl →", "k50": "server network", "k51": "community", "k52": "trollownia.pl", "k53": "Three servers: CS2 5v5 with rankings and stats, CS2 Deathmatch with War3, and CS:GO. Shared admin panel, Discord bot with live server status, monitoring.", "k54": "trollownia.pl →", "k60": "How I work", "k61": "Talk", "k62": "You tell me what should work. I can work on your hosting or set up my own – whatever suits you.", "k63": "Limited access", "k64": "I ask for a separate API key or an account with narrow permissions, never the owner account. You can revoke it any time.", "k65": "Test before deploy", "k66": "Every change goes to a test server or a copy first. Only a verified build reaches your server, with a backup of the previous one.", "k67": "Deploy & report", "k68": "I deploy at a convenient time (never mid-match) and describe what changed and how to roll it back.", "k69": "A human and an AI on one team", "k70": "I work with an AI assistant (Claude). It writes much of the code, digs through logs and keeps track of details, while I run the project, test in-game and decide what goes on the server.", "k71": "That lets one person do what usually takes several: from Linux setup to porting a C++ plugin.", "k72": "You talk to me, and I'm accountable for the result.", "k73": "Indicative prices", "k74": "Service", "k75": "Price", "k76": "Plugin install and configuration, “why doesn't it work” diagnosis", "k77": "€20–40", "k78": "Plugin fix after a CS2 update (gamedata, offsets)", "k79": "€40–80", "k80": "New simple CounterStrikeSharp plugin (command, menu, mode)", "k81": "from €60", "k82": "Turnkey server: MatchZy, admins, skins, ranks", "k83": "€100–200", "k84": "Server website with stats and admin panel", "k85": "quote", "k86": "Care plan: updates watch and monitoring", "k87": "€15–30 / month", "k88": "Final price depends on scope – after a short chat I give you a fixed amount before I start.", "k89": "Need a server set up or fixed?", "k90": "Describe in a few sentences what you have and what should work. I'll tell you what's possible, how long it takes and what it costs.", "k91": "E-mail<span>kzelewski@gmail.com</span>", "k92": "Discord<span>Dz!ad3k</span>", "k93": "GitHub<span>github.com/karolhel – code and projects</span>", "f1": "© 2026 Karol Zelewski · CS2 servers, plugins, websites", "h1": "CS2 servers – set up, fixed, looked after", "h2": "Server setup, plugins, fixes after updates, a website with rankings and an admin panel. The whole thing or just one piece – whatever you need.", "u1": "A VPS or your own hosting, Linux, Pterodactyl panel and a CS2 server configured for your game mode. You get it ready to play.", "u2": "Plugins & fixes", "u3": "Installing and configuring CounterStrikeSharp plugins, new simple plugins. When a Valve patch breaks something – I fix it.", "u4": "Website, panel, Discord", "u5": "A website with rankings and match stats, a web admin panel, live server status on Discord.", "u6": "Alerts when a server goes down, daily backups, keeping an eye on things after CS2 updates.", "p1": "A CS2 tournament platform: organizer panel, automatic match servers, stats.", "p2": "Three servers (CS2 5v5, Deathmatch, CS:GO) with rankings, a shared admin panel and a Discord bot.", "j1": "I get separate, limited access – never the owner account. You can revoke it any time.", "j2": "Every change is tested on a copy first, deployed outside matches, with a backup of the previous version.", "j3": "I work with an AI assistant (Claude) that writes much of the code and reads logs. I test in-game and I'm accountable for the result.", "c1": "Plugin install, “why doesn't it work” diagnosis", "c2": "Plugin fix after a CS2 update", "c3": "New simple plugin", "c4": "Turnkey server", "c5": "Care & monitoring"};
 const els=[...document.querySelectorAll('[data-k]')];
 const PL={};els.forEach(e=>PL[e.dataset.k]=e.innerHTML);
 const T={pl:"Karol Zelewski – serwery CS2",en:"Karol Zelewski – CS2 servers"};
